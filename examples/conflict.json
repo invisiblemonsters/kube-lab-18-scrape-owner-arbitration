@@ -1,0 +1,66 @@
+{
+  "observed": {
+    "target": {
+      "namespace": "demo",
+      "name": "checkout-metrics"
+    },
+    "bindings": {
+      "complete": true,
+      "items": [
+        {
+          "apiVersion": "observability.example.com/v1alpha1",
+          "kind": "ScrapeBinding",
+          "metadata": {
+            "namespace": "demo",
+            "name": "checkout-a",
+            "uid": "uid-a",
+            "resourceVersion": "rv-1"
+          },
+          "spec": {
+            "monitorName": "checkout-metrics",
+            "selector": {
+              "matchLabels": {
+                "app": "checkout-a"
+              }
+            },
+            "endpoint": {
+              "port": "web",
+              "path": "/metrics",
+              "interval": "30s"
+            }
+          }
+        },
+        {
+          "apiVersion": "observability.example.com/v1alpha1",
+          "kind": "ScrapeBinding",
+          "metadata": {
+            "namespace": "demo",
+            "name": "checkout-b",
+            "uid": "uid-b",
+            "resourceVersion": "rv-1"
+          },
+          "spec": {
+            "monitorName": "checkout-metrics",
+            "selector": {
+              "matchLabels": {
+                "app": "checkout-b"
+              }
+            },
+            "endpoint": {
+              "port": "web",
+              "path": "/metrics",
+              "interval": "30s"
+            }
+          }
+        }
+      ]
+    },
+    "monitorRead": {
+      "state": "notFound",
+      "target": {
+        "namespace": "demo",
+        "name": "checkout-metrics"
+      }
+    }
+  }
+}

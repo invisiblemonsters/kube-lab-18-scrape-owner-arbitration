@@ -1,0 +1,75 @@
+{
+  "observed": {
+    "target": {
+      "namespace": "demo",
+      "name": "checkout-metrics"
+    },
+    "bindings": {
+      "complete": true,
+      "items": [
+        {
+          "apiVersion": "observability.example.com/v1alpha1",
+          "kind": "ScrapeBinding",
+          "metadata": {
+            "namespace": "demo",
+            "name": "checkout",
+            "uid": "uid-checkout",
+            "resourceVersion": "rv-1"
+          },
+          "spec": {
+            "monitorName": "checkout-metrics",
+            "selector": {
+              "matchLabels": {
+                "app": "checkout"
+              }
+            },
+            "endpoint": {
+              "port": "web",
+              "path": "/metrics",
+              "interval": "30s"
+            }
+          }
+        }
+      ]
+    },
+    "monitorRead": {
+      "state": "found",
+      "target": {
+        "namespace": "demo",
+        "name": "checkout-metrics"
+      },
+      "object": {
+        "apiVersion": "monitoring.coreos.com/v1",
+        "kind": "ServiceMonitor",
+        "metadata": {
+          "namespace": "demo",
+          "name": "checkout-metrics",
+          "uid": "mon-uid-1",
+          "resourceVersion": "rv-m1",
+          "ownerReferences": [
+            {
+              "apiVersion": "observability.example.com/v1alpha1",
+              "kind": "ScrapeBinding",
+              "name": "checkout",
+              "uid": "uid-checkout",
+              "controller": true,
+              "blockOwnerDeletion": true
+            }
+          ]
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "checkout"
+            }
+          },
+          "endpoints": [
+            {
+              "port": "web"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
